@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { createPortal } from 'react-dom';
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Calendar, CheckCircle, FileText, ZoomIn } from 'lucide-react';
 import type { Certification } from '@/data/certifications';
 import { Reveal } from './Reveal';
@@ -25,30 +25,31 @@ function CertificateLightbox({
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
 
+  const isOpen = openIndex !== null;
   const current = openIndex !== null ? certifications[openIndex] : null;
 
-  const previous = () => {
+  const previous = useCallback(() => {
     if (openIndex === null) return;
     onNavigate((openIndex - 1 + certifications.length) % certifications.length);
-  };
+  }, [openIndex, certifications.length, onNavigate]);
 
-  const next = () => {
+  const next = useCallback(() => {
     if (openIndex === null) return;
     onNavigate((openIndex + 1) % certifications.length);
-  };
+  }, [openIndex, certifications.length, onNavigate]);
 
   useEffect(() => {
-    if (openIndex === null) return;
+    if (!isOpen) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     requestAnimationFrame(() => closeButtonRef.current?.focus());
     return () => {
       document.body.style.overflow = previousOverflow;
     };
-  }, [openIndex !== null]);
+  }, [isOpen]);
 
   useEffect(() => {
-    if (openIndex === null) return;
+    if (!isOpen) return;
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
       if (event.key === 'ArrowLeft' && certifications.length > 1) previous();
@@ -71,7 +72,7 @@ function CertificateLightbox({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [openIndex, certifications.length]);
+  }, [isOpen, certifications.length, onClose, previous, next]);
 
   if (typeof document === 'undefined') return null;
 
@@ -143,10 +144,10 @@ function CertificateLightbox({
 
             <div className="certificate-lightbox__caption">
               <div className="certificate-lightbox__meta">
-                <span className="text-signal text-[11px] font-mono">{current.number}</span>
-                <span className="text-white font-medium">{current.title}</span>
+                <span className="font-mono text-[11px] text-signal">{current.number}</span>
+                <span className="font-medium text-white">{current.title}</span>
                 <span className="text-muted">· {current.issuer}</span>
-                {current.issueDate && <span className="text-muted hidden sm:inline">· {current.issueDate}</span>}
+                {current.issueDate && <span className="hidden text-muted sm:inline">· {current.issueDate}</span>}
               </div>
 
               <div className="certificate-lightbox__actions">
@@ -156,7 +157,7 @@ function CertificateLightbox({
                       href={current.pdfUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="button-secondary text-xs py-1.5 px-3"
+                      className="button-secondary px-3 py-1.5 text-xs"
                     >
                       <FileText size={13} aria-hidden="true" />
                       View PDF
@@ -164,7 +165,7 @@ function CertificateLightbox({
                     <a
                       href={current.pdfUrl}
                       download
-                      className="button-secondary text-xs py-1.5 px-2.5 hidden sm:inline-flex"
+                      className="button-secondary hidden px-2.5 py-1.5 text-xs sm:inline-flex"
                       aria-label={`Download ${current.title} PDF`}
                     >
                       <ArrowDown size={13} aria-hidden="true" />
@@ -176,13 +177,13 @@ function CertificateLightbox({
                     href={current.credentialUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="button-secondary text-xs py-1.5 px-3"
+                    className="button-secondary px-3 py-1.5 text-xs"
                   >
                     <CheckCircle size={13} className="text-signal" aria-hidden="true" />
                     Verify Credential
                   </a>
                 )}
-                <span className="text-muted text-[11px] font-mono pl-2">
+                <span className="pl-2 font-mono text-[11px] text-muted">
                   {openIndex + 1} / {certifications.length}
                 </span>
               </div>
@@ -204,56 +205,45 @@ export function CertificationsSection({ certifications }: { certifications: Cert
     setOpenIndex(index);
   };
 
-  const close = () => {
+  const close = useCallback(() => {
     setOpenIndex(null);
     requestAnimationFrame(() => {
       triggerRef.current?.focus();
     });
-  };
-
-  const handleTriggerKeyDown = (
-    event: KeyboardEvent<HTMLElement>,
-    index: number,
-    trigger: HTMLElement
-  ) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      open(index, trigger);
-    }
-  };
+  }, []);
 
   return (
     <>
       <div className="certification-grid">
         {certifications.map((cert, index) => (
           <Reveal key={cert.number} delay={index * 0.06} className="h-full">
-            <article className="certification-card group flex flex-col h-full">
-              <figure
-                className="certification-card__preview"
-                role="button"
-                tabIndex={0}
-                aria-label={`Open preview for ${cert.title}`}
-                onClick={(e) => open(index, e.currentTarget)}
-                onKeyDown={(e) => handleTriggerKeyDown(e, index, e.currentTarget)}
-              >
-                <div className="certification-card__image-container">
-                  <Image
-                    src={cert.image}
-                    alt={`${cert.title} certificate preview`}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
-                    loading="lazy"
-                  />
-                </div>
-                <figcaption className="certification-card__badge">
-                  <ZoomIn size={12} aria-hidden="true" />
-                  Preview
-                </figcaption>
+            <article className="certification-card group flex h-full flex-col">
+              <figure>
+                <button
+                  type="button"
+                  className="certification-card__preview"
+                  aria-label={`Open preview for ${cert.title}`}
+                  onClick={(e) => open(index, e.currentTarget)}
+                >
+                  <div className="certification-card__image-container">
+                    <Image
+                      src={cert.image}
+                      alt={`${cert.title} certificate preview`}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                      loading="lazy"
+                    />
+                  </div>
+                  <span className="certification-card__badge">
+                    <ZoomIn size={12} aria-hidden="true" />
+                    Preview
+                  </span>
+                </button>
               </figure>
 
               <div className="mt-4 flex items-center justify-between gap-2">
-                <span className="text-[11px] font-mono text-signal">{cert.number}</span>
+                <span className="font-mono text-[11px] text-signal">{cert.number}</span>
                 {cert.issueDate && (
                   <span className="inline-flex items-center gap-1 text-[11px] text-muted">
                     <Calendar size={11} className="text-muted/70" aria-hidden="true" />
@@ -262,19 +252,19 @@ export function CertificationsSection({ certifications }: { certifications: Cert
                 )}
               </div>
 
-              <h3 className="mt-2.5 font-display text-lg font-medium leading-6 text-white group-hover:text-signal transition-colors">
+              <h3 className="mt-2.5 font-display text-lg font-medium leading-6 text-white transition-colors group-hover:text-signal">
                 {cert.title}
               </h3>
               <p className="mt-1.5 text-xs uppercase tracking-[.12em] text-muted">{cert.issuer}</p>
 
-              <div className="mt-auto pt-5 flex items-center justify-between gap-2 border-t border-line/60">
+              <div className="mt-auto flex items-center justify-between gap-2 border-t border-line/60 pt-5">
                 {cert.pdfUrl ? (
                   <>
                     <a
                       href={cert.pdfUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="button-secondary text-xs py-2 px-3 gap-1.5"
+                      className="button-secondary gap-1.5 px-3 py-2 text-xs"
                       aria-label={`View ${cert.title} PDF`}
                     >
                       View Certificate <ArrowUpRight size={13} aria-hidden="true" />
@@ -282,7 +272,7 @@ export function CertificationsSection({ certifications }: { certifications: Cert
                     <button
                       type="button"
                       onClick={(e) => open(index, e.currentTarget)}
-                      className="text-xs text-muted hover:text-signal transition-colors inline-flex items-center gap-1 py-1 px-2"
+                      className="inline-flex items-center gap-1 px-2 py-1 text-xs text-muted transition-colors hover:text-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal"
                       aria-label={`Preview ${cert.title} image`}
                     >
                       <ZoomIn size={13} aria-hidden="true" />
@@ -293,7 +283,7 @@ export function CertificationsSection({ certifications }: { certifications: Cert
                   <button
                     type="button"
                     onClick={(e) => open(index, e.currentTarget)}
-                    className="button-secondary text-xs py-2 px-3 gap-1.5 w-full justify-center"
+                    className="button-secondary w-full justify-center gap-1.5 px-3 py-2 text-xs"
                     aria-label={`View ${cert.title} certificate image`}
                   >
                     View Certificate <ZoomIn size={13} aria-hidden="true" />
@@ -309,7 +299,7 @@ export function CertificationsSection({ certifications }: { certifications: Cert
         certifications={certifications}
         openIndex={openIndex}
         onClose={close}
-        onNavigate={(newIndex) => setOpenIndex(newIndex)}
+        onNavigate={setOpenIndex}
       />
     </>
   );

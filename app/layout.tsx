@@ -1,83 +1,70 @@
 import type { Metadata } from 'next';
+import { DM_Mono, Manrope } from 'next/font/google';
+import { profile, siteConfig } from '@/data/profile';
 import './globals.css';
 
-const SITE_URL = 'https://ritik-mishra-portfolio.pages.dev';
+const dmMono = DM_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-mono',
+  display: 'swap'
+});
 
-const SITE_TITLE = 'Ritik Mishra — AI Engineer';
-
-const SITE_DESCRIPTION =
-  'Ritik Mishra is an AI Engineer building GenAI & Agentic Systems, RAG applications, LLM workflows, and practical machine learning products.';
-
-const OG_IMAGE = '/og-image.png';
+const manrope = Manrope({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-display',
+  display: 'swap'
+});
 
 export const metadata: Metadata = {
-  // Website URL
-  metadataBase: new URL(SITE_URL),
-
-  // Basic SEO
-  title: SITE_TITLE,
-  description: SITE_DESCRIPTION,
-  applicationName: 'Ritik Mishra Portfolio',
-
-  authors: [{ name: 'Ritik Mishra' }],
-  creator: 'Ritik Mishra',
-  publisher: 'Ritik Mishra',
-
-  // Canonical URL
-  alternates: {
-    canonical: '/',
-  },
-
-  // Search engine indexing
+  metadataBase: new URL(siteConfig.url),
+  title: siteConfig.title,
+  description: siteConfig.description,
+  applicationName: `${profile.name} Portfolio`,
+  authors: [{ name: profile.name }],
+  creator: profile.name,
+  publisher: profile.name,
   robots: {
-  index: true,
-  follow: true,
-  googleBot: {
     index: true,
     follow: true,
-    'max-image-preview': 'large',
-    'max-snippet': -1,
-    'max-video-preview': -1,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1
+    }
   },
-},
-
-  // Favicon
   icons: {
-    icon: '/favicon.svg',
+    icon: '/favicon.svg'
   },
-
-  // Open Graph: LinkedIn and other social previews
   openGraph: {
     type: 'website',
-    url: SITE_URL,
-    siteName: 'Ritik Mishra Portfolio',
-    title: SITE_TITLE,
-    description:
-      'GenAI & Agentic Systems, RAG applications, LLM workflows, and practical machine learning products by Ritik Mishra.',
+    url: siteConfig.url,
+    siteName: `${profile.name} Portfolio`,
+    title: siteConfig.title,
+    description: siteConfig.description,
     locale: 'en_US',
-
     images: [
       {
-        url: OG_IMAGE,
-        width: 2048,
-        height: 1046,
-        alt: 'Ritik Mishra — AI Engineer Portfolio',
-      },
-    ],
+        url: siteConfig.ogImage.url,
+        width: siteConfig.ogImage.width,
+        height: siteConfig.ogImage.height,
+        alt: siteConfig.ogImage.alt
+      }
+    ]
   },
-
-  // Twitter / X preview
   twitter: {
     card: 'summary_large_image',
-    title: SITE_TITLE,
-    description:
-      'GenAI & Agentic Systems, RAG applications, LLM workflows, and practical machine learning products by Ritik Mishra.',
-    images: [OG_IMAGE],
-  },
+    title: siteConfig.title,
+    description: siteConfig.description,
+    images: [siteConfig.ogImage.url]
+  }
 };
 
 export default function RootLayout({
-  children,
+  children
 }: Readonly<{
   children: React.ReactNode;
 }>) {
@@ -85,25 +72,23 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="dark"
+      className={`${dmMono.variable} ${manrope.variable}`}
       suppressHydrationWarning
     >
       <head>
-        {/* Apply the saved theme before the page renders */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
               try {
                 var theme = localStorage.getItem('portfolio-theme');
-
                 if (theme === 'light') {
                   document.documentElement.dataset.theme = 'light';
                 }
               } catch (error) {}
-            `,
+            `
           }}
         />
       </head>
-
       <body>{children}</body>
     </html>
   );

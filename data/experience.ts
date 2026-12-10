@@ -1,11 +1,31 @@
-export type TimelineItem = { period: string; title: string; organisation: string | null; description: string | null; details?: string[]; location?: string | null; manager?: string | null };
+export type TimelineItem = {
+  period: string;
+  title: string;
+  organisation: string | null;
+  description: string | null;
+  details?: string[];
+};
 
 export const experience: TimelineItem[] = [
-  { period: '17 November 2025 – February 2026 · 3 months', title: 'Data Science Intern — Tech Team', organisation: 'Adviktech Beat Services (OPC) Private Limited', description: null, location: 'Greater Noida West, Sector 4, Uttar Pradesh', manager: 'Pawan Panchal', details: ['Data collection, cleaning, and preprocessing', 'Exploratory data analysis', 'Statistical methods and machine learning algorithms', 'Predictive model development and evaluation', 'Pandas, NumPy, Scikit-learn, and Matplotlib', 'Data visualization, dashboards, reports, and documentation'] }
+  {
+    period: 'November 2025 – February 2026',
+    title: 'Data Science Intern',
+    organisation: 'Adviktech Beat Services OPC',
+    description: null,
+    details: [
+      'Data preprocessing, exploratory data analysis, and feature engineering for ML workflows',
+      'Model development and evaluation using Python and Scikit-learn',
+      'Performance assessment with accuracy, precision, recall, and F1-score',
+      'Data visualization, reporting, and technical documentation using Pandas, NumPy, and Matplotlib'
+    ]
+  }
 ];
 
 export const education: TimelineItem[] = [
-  { period: '2022 — 2026 · CGPA: 8.35 / 10', title: 'B.Tech in Information Technology', organisation: 'Gautam Buddha University', description: null },
-  { period: '', title: '12th', organisation: 'D.S.R Modern School, Noida', description: null },
-  { period: '', title: '10th', organisation: 'D.S.R Modern School, Noida', description: null }
+  {
+    period: '2022 – 2026 · CGPA: 8.55 / 10',
+    title: 'B.Tech in Information Technology',
+    organisation: 'Gautam Buddha University',
+    description: null
+  }
 ];

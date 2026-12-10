@@ -1,8 +1,59 @@
 export const skillGroups = [
-  { label: 'GENERATIVE AI', skills: ['LLM Applications', 'RAG', 'Transformers', 'Embeddings', 'Vector Search', 'Semantic Search', 'LangChain', 'Prompt Engineering', 'Hugging Face'] },
-  { label: 'AGENTIC AI', skills: ['AI Agents', 'LangGraph', 'Tool Calling', 'MCP', 'MCP Python SDK', 'Agent Orchestration', 'Human-in-the-loop', 'Stateful Workflows'] },
-  { label: 'AI ENGINEERING', skills: ['FastAPI', 'Streamlit', 'Pydantic', 'REST APIs', 'SQLite', 'API Integration', 'Deployment', 'AI Workflows'] },
-  { label: 'ML / DL FOUNDATION', skills: ['Scikit-learn', 'TensorFlow', 'Keras', 'NLP', 'Regression', 'Classification', 'Feature Engineering', 'Model Evaluation', 'Ensemble Learning', 'CNN', 'Transfer Learning'] }
+  {
+    label: 'GENERATIVE AI',
+    skills: [
+      'LLMs & LLM APIs',
+      'RAG Pipelines',
+      'Transformers',
+      'Embeddings',
+      'FAISS & Vector Search',
+      'Semantic Search',
+      'Prompt Engineering',
+      'Structured Outputs',
+      'Hugging Face'
+    ]
+  },
+  {
+    label: 'AGENTIC AI',
+    skills: [
+      'AI Agents',
+      'LangChain',
+      'LangGraph',
+      'MCP (Model Context Protocol)',
+      'Tool Calling',
+      'Agent Orchestration',
+      'Human-in-the-loop',
+      'Stateful Workflows'
+    ]
+  },
+  {
+    label: 'BACKEND & AI ENGINEERING',
+    skills: [
+      'FastAPI',
+      'REST APIs',
+      'Pydantic',
+      'Streamlit',
+      'SQLite',
+      'API Integration',
+      'Deployment',
+      'AI Workflows'
+    ]
+  },
+  {
+    label: 'ML / DL FOUNDATION',
+    skills: [
+      'Scikit-learn',
+      'TensorFlow',
+      'Keras',
+      'NLP & NLTK',
+      'Regression',
+      'Classification',
+      'Feature Engineering',
+      'Model Evaluation',
+      'Ensemble Learning',
+      'CNN & Transfer Learning'
+    ]
+  }
 ];
 
-export const coreSkills = ['Python', 'SQL', 'Git', 'GitHub'];
+export const coreSkills = ['Python', 'C++', 'SQL', 'Git', 'GitHub'];

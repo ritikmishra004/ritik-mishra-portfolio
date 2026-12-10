@@ -1,8 +1,9 @@
 import type { MetadataRoute } from 'next';
+import { siteConfig } from '@/data/profile';
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: '*', allow: '/' },
-    sitemap: 'https://ritik-mishra-portfolio.pages.dev/sitemap.xml'
+    sitemap: `${siteConfig.url}/sitemap.xml`
   };
 }
