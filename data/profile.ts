@@ -14,8 +14,8 @@ export const siteConfig = {
 export const profile = {
   name: 'Ritik Mishra',
   role: 'Generative AI Developer | AI/ML Engineer',
-  headline: 'Generative AI Developer',
-  subheadline: 'AI/ML Engineer · Agentic AI & Python',
+  headline: 'AI Engineer',
+  subheadline: 'Generative AI · Agentic AI & Python',
   availability: 'Open to Work · Available Immediately',
   heroSummary:
     'Building LLM-powered applications, RAG pipelines, AI agents, MCP integrations, and REST APIs with Python, LangGraph, and FastAPI. Seeking full-time roles and paid internships in Generative AI, AI/ML Engineering, Agentic AI, and Python development.',

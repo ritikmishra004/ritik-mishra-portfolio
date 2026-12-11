@@ -8,7 +8,7 @@ export function HeroTitle() {
 
   return (
     <div className="relative mt-5 max-w-3xl">
-      <h1 className="hero-title font-display text-[clamp(2.45rem,4.5vw,4.15rem)] font-medium leading-[1.08] tracking-[-.05em] text-white">
+      <h1 className="hero-title font-display text-[clamp(3.2rem,6vw,5.25rem)] font-medium leading-[1.08] tracking-[-.06em] text-white">
         <span className="hero-title-line">
           <motion.span
             className="hero-title-reveal"
